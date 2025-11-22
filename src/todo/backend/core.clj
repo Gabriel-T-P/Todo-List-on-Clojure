@@ -58,5 +58,5 @@
 (defn -main [& args]
   ;; Permite que a porta seja passada como argumento (ex: clj -M:run 8080)
   ;; ou usa "5000" como padrão.
-  (let [port (Integer/parseInt (or (first args) "5000"))]
+  (let [port (Integer/parseInt (or (first args) "3000"))]
     (start-server port)))
