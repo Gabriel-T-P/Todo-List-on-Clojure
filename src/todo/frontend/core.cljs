@@ -1,29 +1,39 @@
 (ns todo.frontend.core
-  ;; Requerimos o "coração" do Reagent (para 'r/atom')
   (:require [reagent.core :as r]
-            ;; Requerimos o DOM do Reagent (para 'create-root')
             [reagent.dom.client :as rdom]))
 
-;; --- 1. O Componente ---
-;; Um componente em Reagent é apenas uma função
-;; que retorna "Hiccup" (HTML escrito como vetores CLJS).
-;;
-;; [:h1 "Olá"] -> <h1>Olá</h1>
-(defn hello-world []
-  [:div
-   [:h1 "Olá, Alunos!"]
-   [:p "Nossa aplicação ClojureScript está funcionando."]])
+;; --- 1. Nossos Componentes (Estáticos) ---
+
+;; O Formulário (não faz nada ainda)
+(defn todo-form []
+  [:div.todo-input
+   [:input {:type "text" :placeholder "O que precisa ser feito?"}]
+   [:button "Adicionar (Desligado)"]])
+
+;; A Lista (recebe uma lista de "todos" como argumento)
+(defn todo-list [todos] ;; "todos" é um argumento!
+  [:ul.todo-list
+   (for [todo todos]
+     ^{:key (:id todo)}
+     [:li.todo-item
+      (:title todo)])])
+
+;; O App Principal (que monta tudo)
+(defn app []
+  [:div.todo-app
+   [:h1 "Todo App (Estático)"]
+   [:p "Isto é apenas o visual. Nada funciona ainda."]
+
+   ;; 1. Renderiza o formulário
+   [todo-form]
+
+   ;; 2. Renderiza a lista, passando "dados falsos"
+   [todo-list [{:id 1 :title "Meu primeiro item (falso)"}
+               {:id 2 :title "Meu segundo item (falso)"}]]
+   ])
 
 ;; --- 2. A Inicialização (React 18) ---
-;;
-;; Esta é a função que o shadow-cljs.edn chama.
-;; Ela "monta" nosso componente [hello-world]
-;; no <div id="app"> do nosso index.html.
 (defn ^:export init []
-  (println "Frontend App (Mini-App Local) inicializado...")
-
+  (println "Frontend 'Todo Estático' inicializado...")
   (let [root (rdom/create-root (js/document.getElementById "app"))]
-    ;; A linha (r/as-element) está perfeita!
-    (.render root (r/as-element [hello-world])))
-
-  )
+    (.render root (r/as-element [app]))))
