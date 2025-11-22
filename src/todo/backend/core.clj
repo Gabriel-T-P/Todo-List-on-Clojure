@@ -1,9 +1,12 @@
 (ns todo.backend.core
-  (:require [ring.adapter.jetty :as jetty]        ;; 1. O software do Servidor (Jetty)
-            [reitit.ring :as ring]            ;; 2. O Roteador (Reitit)
-            [todo.backend.handler :as handler])  ;; 3. Nossas funções (handler.clj)
 
-  ;; 4. IMPORTANTE: Para o 'clj -M:run' funcionar
+  (:require [ring.adapter.jetty :as jetty]
+          [reitit.ring :as ring]
+          [ring.middleware.json :refer [wrap-json-response wrap-json-body]]
+          [ring.middleware.keyword-params :refer [wrap-keyword-params]]
+          [ring.middleware.params :refer [wrap-params]]
+          [todo.backend.handler :as handler])
+
   (:gen-class))
 
 ;; --- 1. Definição das Rotas ---
@@ -12,15 +15,35 @@
 ;; com o método :get, deve executar nossa função handler/hello-handler.
 (def app-routes
   (ring/router
-   [["/api/hello" {:get {:handler handler/hello-handler}}]]))
+   ;; Aninhamos tudo sob "/api"
+   ["/api"
+    ["/hello" {:get {:handler handler/hello-handler}}]
+
+    ["/todos"
+     {:get {:handler handler/list-todos-handler}
+      :post {:handler handler/create-todo-handler}}]]
+   ))
 
 ;; --- 2. Definição da Aplicação (App) ---
-;; Criamos o 'app' final, que é a função Ring principal.
 (def app
   (ring/ring-handler
    app-routes ;; Nossas rotas
    (ring/create-default-handler) ;; Um handler padrão para 404 (Not Found)
-   ))
+
+   {:middleware [;; 1. Converte a *resposta* (nosso mapa) em JSON
+                 wrap-json-response
+
+                 ;; 2. Converte o *corpo* da requisição (JSON)
+                 ;;    e o coloca em :body
+                 [wrap-json-body {:keywords? true}]
+
+                 ;; 3. Converte chaves de string "foo" para :keywords :foo
+                 ;;    (Necessário para o wrap-json-body)
+                 wrap-keyword-params
+
+                 ;; 4. Habilita a leitura de parâmetros de URL (ex: /user?id=1)
+                 wrap-params
+                ]}))
 
 ;; --- 3. Função para Iniciar o Servidor ---
 ;; Uma função auxiliar que inicia o Jetty.
