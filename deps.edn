@@ -12,6 +12,7 @@
 
   ;; A biblioteca de roteamento (para definir as URLs)
   metosin/reitit-ring {:mvn/version "0.7.0"}
+  ring-cors/ring-cors {:mvn/version "0.1.13"}
 
   ;; --- Dependências do Frontend ---
   thheller/shadow-cljs {:mvn/version "2.26.2"}
