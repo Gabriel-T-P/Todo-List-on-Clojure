@@ -2,7 +2,7 @@
 
 ------------------------------------------------------------------------
 
-## 👤 Nome do Aluno
+## 👤 Aluno
 
 **Gabriel Thiago Tavares Ribeiro (2023027671)**
 
@@ -70,8 +70,8 @@ Antes de iniciar, certifique-se de ter instalado:
 ### 🛠️ Clonando o Repositório
 
 ``` bash
-git clone https://github.com/seu-usuario/seu-repo.git
-cd seu-repo
+git clone https://github.com/Gabriel-T-P/Todo-List-on-Clojure.git
+cd Todo-List-on-Clojure
 ```
 
 ------------------------------------------------------------------------
@@ -86,9 +86,9 @@ npm install
 
 ## ▶️ Execução da Aplicação
 
-A aplicação usa **dois servidores**:\
-- Backend Clojure\
-- Frontend ClojureScript
+A aplicação usa **dois servidores**:
+- Backend em Clojure
+- Frontend em ClojureScript
 
 Abra dois terminais separados.
 
@@ -118,4 +118,4 @@ Após a compilação, abra no navegador:
 
 ## 📸 Screenshots
 
-Adicione aqui imagens da interface, se desejar.
+<img width="886" height="518" alt="image" src="https://github.com/user-attachments/assets/162ddc47-5b17-42e4-afdb-2e14771beafc" />
