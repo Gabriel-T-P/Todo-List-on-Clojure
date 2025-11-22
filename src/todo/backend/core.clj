@@ -6,7 +6,10 @@
           [ring.middleware.keyword-params :refer [wrap-keyword-params]]
           [ring.middleware.params :refer [wrap-params]]
           [ring.middleware.cors :refer [wrap-cors]]
-          [todo.backend.handler :as handler])
+          [todo.backend.handler :as handler]
+          [todo.backend.db :as db]
+          )
+
 
   (:gen-class))
 
@@ -62,7 +65,6 @@
 ;; --- 4. Ponto de Entrada Principal (-main) ---
 ;; Esta é a função que o alias :run (do deps.edn) procura.
 (defn -main [& args]
-  ;; Permite que a porta seja passada como argumento (ex: clj -M:run 8080)
-  ;; ou usa "5000" como padrão.
   (let [port (Integer/parseInt (or (first args) "3000"))]
+    (db/initialize-database!) ;; Garante que o banco de dados exista
     (start-server port)))
